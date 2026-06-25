@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>欢乐德州 - 朋友间的德州扑克</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 加入/创建房间界面 -->
+  <div id="lobby-screen" class="screen active">
+    <div class="lobby-container">
+      <div class="lobby-header">
+        <div class="lobby-logo">♠️ 欢乐德州 ♥️</div>
+        <div class="lobby-subtitle">和朋友一起玩，不涉及真钱，纯娱乐</div>
+      </div>
+
+      <div class="lobby-tabs">
+        <div class="tab active" data-tab="create">创建房间</div>
+        <div class="tab" data-tab="join">加入房间</div>
+      </div>
+
+      <div class="lobby-form" id="create-form">
+        <div class="form-group">
+          <label>你的昵称</label>
+          <input type="text" id="create-name" maxlength="12" placeholder="输入昵称..." value="">
+        </div>
+        <button class="btn-primary" id="btn-create">创建房间</button>
+      </div>
+
+      <div class="lobby-form" id="join-form" style="display:none">
+        <div class="form-group">
+          <label>你的昵称</label>
+          <input type="text" id="join-name" maxlength="12" placeholder="输入昵称..." value="">
+        </div>
+        <div class="form-group">
+          <label>房间号</label>
+          <input type="text" id="join-code" maxlength="4" placeholder="输入4位房间号...">
+        </div>
+        <button class="btn-primary" id="btn-join">加入房间</button>
+      </div>
+
+      <div id="lobby-error" class="lobby-error" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- 游戏界面 -->
+  <div id="game-screen" class="screen">
+    <div class="game-header">
+      <div class="room-info">
+        房间: <span id="room-code-display"></span>
+      </div>
+      <div class="game-info-bar">
+        <span id="phase-display">等待开始...</span>
+        <span id="hand-count-display"></span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-sm btn-primary-sm" id="btn-start-game" style="display:none">▶ 开始游戏</button>
+        <button class="btn-sm" id="btn-invite">📋 邀请</button>
+        <button class="btn-sm btn-danger" id="btn-leave">离开</button>
+      </div>
+    </div>
+
+    <!-- 提示消息 -->
+    <div id="game-message" class="game-message" style="display:none"></div>
+
+    <div class="table-container">
+      <div class="poker-table">
+        <!-- 玩家座位 -->
+        <div id="players-container"></div>
+
+        <!-- 公共牌区域 -->
+        <div class="community-area">
+          <div id="community-cards" class="community-cards"></div>
+          <div class="pot-display" id="pot-display">底池: 0</div>
+        </div>
+
+        <!-- 牌桌中间装饰 -->
+        <div class="table-center-label">♠ ♥ ♣ ♦</div>
+      </div>
+    </div>
+
+    <!-- 操作面板 -->
+    <div class="action-panel" id="action-panel">
+      <div class="action-buttons" id="action-buttons">
+        <button class="btn-action btn-fold" id="btn-fold" disabled>弃牌</button>
+        <button class="btn-action btn-check" id="btn-check" disabled>过牌</button>
+        <button class="btn-action btn-call" id="btn-call" disabled>跟注</button>
+        <button class="btn-action btn-raise" id="btn-raise" disabled>加注</button>
+        <button class="btn-action btn-allin" id="btn-allin" disabled>ALL IN</button>
+      </div>
+      <div class="raise-control" id="raise-control" style="display:none">
+        <input type="range" id="raise-slider" min="0" max="1000" value="40">
+        <span id="raise-amount-display">40</span>
+        <button class="btn-sm" id="btn-confirm-raise">确认加注</button>
+        <button class="btn-sm btn-danger" id="btn-cancel-raise">取消</button>
+      </div>
+      <div class="player-hand" id="player-hand">
+        <div class="hand-label">我的手牌</div>
+        <div id="hand-cards" class="hand-cards"></div>
+        <div class="player-chips" id="player-chips-display">💎 1000</div>
+      </div>
+    </div>
+
+    <!-- 结果弹窗 -->
+    <div id="result-modal" class="modal-overlay" style="display:none">
+      <div class="modal-content">
+        <div class="modal-title" id="result-title">🏆 牌局结束</div>
+        <div id="result-details"></div>
+        <div id="result-cards" class="result-cards"></div>
+        <button class="btn-primary" id="btn-next-hand">下一局 (房主)</button>
+      </div>
+    </div>
+
+    <!-- 邀请弹窗 -->
+    <div id="invite-modal" class="modal-overlay" style="display:none">
+      <div class="modal-content">
+        <div class="modal-title">📋 邀请好友</div>
+        <p>让对方输入以下房间号加入：</p>
+        <div class="invite-code" id="invite-code-display">ABC1</div>
+        <p class="invite-hint">将房间号分享给好友即可一起玩</p>
+        <button class="btn-primary" id="btn-close-invite">关闭</button>
+      </div>
+    </div>
+
+    <!-- 行动日志 -->
+    <div class="action-log" id="action-log">
+      <div class="log-title">行动记录</div>
+      <div id="log-entries"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

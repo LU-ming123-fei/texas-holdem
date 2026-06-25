@@ -1,0 +1,13 @@
+{
+  "name": "texas-holdem",
+  "version": "1.0.0",
+  "description": "联机德州扑克 - 朋友间娱乐用",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.16.0"
+  }
+}
